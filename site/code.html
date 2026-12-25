@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flowchart = code · LatchGraph</title>
+<meta name="description" content="Every LatchGraph flow is a plain Robot Framework file: edit the flowchart or the code, the other follows.">
+<link rel="canonical" href="https://latchgraph.com/code.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LatchGraph">
+<meta property="og:url" content="https://latchgraph.com/code.html">
+<meta property="og:title" content="Flowchart = code">
+<meta property="og:description" content="Every LatchGraph flow is a plain Robot Framework file: edit the flowchart or the code, the other follows.">
+<meta property="og:image" content="https://latchgraph.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LatchGraph: node-based automation with computer vision and local AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=49c33cf1">
+<link rel="stylesheet" href="css/flow.css?v=65b524fa">
+<script src="js/theme.js?v=69daf9c4"></script>
+</head>
+<body data-page="code">
+<header class="top">
+  <a class="brand" href="index.html"><img data-logo src="img/logo-light.svg" alt="">LatchGraph</a>
+  <span class="grow"></span>
+  <nav class="pages" aria-label="Pages"></nav>
+  <button id="mapbtn" class="iconbtn" aria-label="Pages" aria-expanded="false"></button>
+  <button class="iconbtn" data-theme-btn aria-label="Light or dark look"></button>
+</header>
+<main>
+<h1>The flowchart is the code</h1>
+<p class="lead">Each step is one line of a plain Robot Framework file. Edit the flowchart or the code: the other follows. Tap a step to see its line, or a line to see its step.</p>
+<div class="pair">
+  <div class="chart" id="pairChart" aria-label="The flow as a flowchart"></div>
+  <pre class="robot" id="pairCode" aria-label="The same flow as code"></pre>
+</div>
+<section class="grid" style="margin-top:28px">
+  <article class="card" style="--c:var(--c-sub)"><h3>No lock-in</h3><p>The file runs with <code>robot</code> or <code>pabot</code>, without opening the LatchGraph app. Keep it in Git and review it like any code.</p></article>
+  <article class="card" style="--c:var(--c-action)"><h3>Only positions on the side</h3><p>Where each node sits lives in a small <code>.latch.json</code> next to the file. Delete it and the flowchart is laid out again.</p></article>
+  <article class="card" style="--c:var(--c-control)"><h3>Open any project</h3><p>Point LatchGraph at a Robot Framework folder you already have: it opens as it is.</p></article>
+</section>
+<nav class="next"></nav>
+</main>
+<footer>LatchGraph is free and open source (Apache 2.0). Your flows and your data stay on your computer. <a href="privacy.html">Privacy</a></footer>
+<script src="js/site.js?v=e904aa53"></script>
+<script src="js/flow.js?v=8de2a0b5"></script>
+</body>
+</html>
