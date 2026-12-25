@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" role="img" aria-label="An open toolbox with a wrench and a screwdriver, a clipboard with a branching flowchart, and a mouse pointer">
+  <path d="M24 214 C 10 150, 80 112, 150 126 C 210 76, 330 80, 380 120 C 430 150, 430 214, 400 232 C 300 254, 120 254, 24 214 Z" fill="#eceef2"/>
+  <!-- clipboard with a flowchart -->
+  <g transform="rotate(-8 312 132)">
+    <rect x="262" y="58" width="104" height="140" rx="8" fill="#1d2330"/>
+    <rect x="270" y="70" width="88" height="122" rx="4" fill="#ffffff"/>
+    <rect x="296" y="52" width="36" height="14" rx="4" fill="#a3aab8"/>
+    <rect x="292" y="80" width="44" height="16" rx="5" fill="#8fb1ee"/>
+    <polygon points="314,108 328,120 314,132 300,120" fill="#ffffff" stroke="#1d2330" stroke-width="1.8"/>
+    <rect x="276" y="148" width="34" height="16" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.8"/>
+    <rect x="318" y="148" width="34" height="16" rx="5" fill="#3b6fd8"/>
+    <rect x="292" y="172" width="44" height="12" rx="5" fill="#d5d9e1"/>
+    <g stroke="#1d2330" stroke-width="1.6" fill="none">
+      <path d="M314 96 V108"/><path d="M300 120 H293 V148"/><path d="M328 120 H335 V148"/>
+      <path d="M293 164 V172"/><path d="M335 164 V172"/>
+    </g>
+  </g>
+  <!-- the open toolbox -->
+  <path d="M112 136 v-14 a10 10 0 0 1 10 -10 h56 a10 10 0 0 1 10 10 v14" stroke="#1d2330" stroke-width="6" fill="none"/>
+  <polygon points="60,150 240,150 232,170 68,170" fill="#26489a"/>
+  <!-- tools sticking out -->
+  <g>
+    <rect x="94" y="92" width="10" height="66" rx="4" fill="#a3aab8" transform="rotate(-14 99 125)"/>
+    <path d="M80 82 a14 14 0 1 0 24 6 l-6 -4 l-2 -8 z" fill="#a3aab8" transform="rotate(-14 99 125)"/>
+    <rect x="186" y="74" width="7" height="58" rx="3" fill="#d5d9e1" transform="rotate(12 190 120)"/>
+    <rect x="182" y="118" width="15" height="40" rx="5" fill="#8fb1ee" transform="rotate(12 190 120)"/>
+    <rect x="132" y="100" width="34" height="56" rx="4" fill="#ffffff" stroke="#a3aab8" stroke-width="1.6"/>
+    <g fill="#a3aab8"><rect x="138" y="110" width="22" height="3"/><rect x="138" y="120" width="14" height="3"/><rect x="138" y="130" width="22" height="3"/><rect x="138" y="140" width="14" height="3"/></g>
+  </g>
+  <rect x="56" y="160" width="188" height="72" rx="8" fill="#3b6fd8"/>
+  <rect x="56" y="184" width="188" height="8" fill="#26489a"/>
+  <rect x="136" y="178" width="28" height="18" rx="4" fill="#d8e3fa"/>
+  <rect x="146" y="184" width="8" height="8" rx="2" fill="#26489a"/>
+  <!-- mouse pointer clicking -->
+  <path d="M222 214 l0 -38 l28 27 l-14 2 l8 16 l-7 3 l-8 -16 z" fill="#ffffff" stroke="#1d2330" stroke-width="2.4" stroke-linejoin="round"/>
+  <g stroke="#1d2330" stroke-width="2.4" stroke-linecap="round"><path d="M210 170 l-7 -7"/><path d="M222 164 v-10"/><path d="M234 170 l7 -7"/></g>
+  <!-- sparkles -->
+  <g fill="#8fb1ee"><path d="M396 60 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/><path d="M60 96 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z"/></g>
+  <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"><path d="M372 222 l4 -8 l4 8"/><path d="M40 202 l3 -6 l3 6"/></g>
+</svg>

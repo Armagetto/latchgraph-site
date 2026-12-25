@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LatchGraph: node-based testing, automation and QA/QC</title>
+<meta name="description" content="Draw flows of steps that see the screen, read it and decide, with an AI that runs on your own computer. Precise and repeatable, free and open source.">
+<link rel="canonical" href="https://latchgraph.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LatchGraph">
+<meta property="og:url" content="https://latchgraph.com/">
+<meta property="og:title" content="LatchGraph">
+<meta property="og:description" content="Node-based testing, automation and QA/QC with computer vision and local AI.">
+<meta property="og:image" content="https://latchgraph.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LatchGraph: node-based automation with computer vision and local AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=e72a9ad3">
+<link rel="stylesheet" href="css/flow.css?v=65b524fa">
+<script src="js/theme.js?v=69daf9c4"></script>
+</head>
+<body class="map">
+<div id="board">
+  <div id="world">
+    <svg id="wires" aria-hidden="true"></svg>
+    <header class="hero">
+      <h1>Draw it once. It runs the same way every time.</h1>
+      <p>LatchGraph is a free desktop app that clicks, reads and checks your screen for you, with an AI that stays on your computer. <span class="alpha">0.7 alpha</span></p>
+      <button id="run"></button>
+      <div id="source" aria-hidden="true"><span class="ln"><i class="s">*** Test Cases ***</i></span><span class="ln"><b>Visit LatchGraph</b></span><a class="ln" data-id="what" href="what.html" tabindex="-1">    <i class="k">Click Image</i>    coffee.png    <i class="c"># What it does</i></a><a class="ln" data-id="code" href="code.html" tabindex="-1">    <i class="k">Show Code</i>      as=robot      <i class="c"># Flowchart = code</i></a><a class="ln" data-id="ask" href="try.html" tabindex="-1">    <i class="v">${try}</i>=    Ask    Ready to try?</a><span class="ln">    <i class="s">IF</i>    $try</span><a class="ln" data-id="try" href="try.html" tabindex="-1">        <i class="k">Add Coffee</i>    times=2     <i class="c"># Try it here</i></a><span class="ln">    <i class="s">ELSE</i></span><a class="ln" data-id="why" href="why.html" tabindex="-1">        <i class="k">Ask Local AI</i>    why?      <i class="c"># Why it's local</i></a><span class="ln">    <i class="s">END</i></span><a class="ln" data-id="download" href="download.html" tabindex="-1">    <i class="k">Get LatchGraph</i>    free      <i class="c"># Download</i></a></div>
+    </header>
+    <svg id="ports" aria-hidden="true"></svg>
+    <div id="band" hidden></div>
+    <svg id="pointer" viewBox="0 0 24 24" aria-hidden="true"><circle cx="3" cy="2" r="9"/><path d="M3 2L3 19L8 15L11 22L14 20.6L11 14L17 14Z"/></svg>
+  </div>
+</div>
+<div class="corner">
+  <button id="arrange" title="Arrange again" aria-label="Arrange again"></button>
+  <button id="zoomout" title="Zoom out" aria-label="Zoom out"></button>
+  <button id="zoomin" title="Zoom in" aria-label="Zoom in"></button>
+  <button data-theme-btn aria-label="Light or dark look"></button>
+</div>
+<a class="legal" href="privacy.html">Privacy</a>
+<noscript><p style="padding:20px">LatchGraph: <a href="what.html">What it does</a> · <a href="try.html">Try it</a> · <a href="why.html">Why it's local</a> · <a href="code.html">Flowchart = code</a> · <a href="download.html">Download</a> · <a href="docs.html">Docs</a></p></noscript>
+<script src="js/site.js?v=1df56b6c"></script>
+<script src="js/pages.js?v=e884436b"></script>
+<script src="js/flow.js?v=3f9c70a6"></script>
+<script src="js/download.js?v=471f81ec"></script>
+<script src="js/popup.js?v=cfb28c92"></script>
+<script src="js/far.js?v=7210d860"></script>
+<script src="js/map.js?v=e3be9ff9"></script>
+</body>
+</html>

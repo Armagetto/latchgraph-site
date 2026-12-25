@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What it does · LatchGraph</title>
+<meta name="description" content="LatchGraph sees the screen, asks your own AI, repeats and decides, handles surprises, and every flow is plain code.">
+<link rel="canonical" href="https://latchgraph.com/what.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LatchGraph">
+<meta property="og:url" content="https://latchgraph.com/what.html">
+<meta property="og:title" content="What it does">
+<meta property="og:description" content="LatchGraph sees the screen, asks your own AI, repeats and decides, handles surprises, and every flow is plain code.">
+<meta property="og:image" content="https://latchgraph.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LatchGraph: node-based automation with computer vision and local AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=e72a9ad3">
+<script src="js/theme.js?v=69daf9c4"></script>
+</head>
+<body data-page="what">
+<header class="top">
+  <a class="brand" href="index.html"><img data-logo src="img/logo-light.svg" alt="">LatchGraph</a>
+  <span class="grow"></span>
+  <nav class="pages" aria-label="Pages"></nav>
+  <button id="mapbtn" class="iconbtn" aria-label="Pages" aria-expanded="false"></button>
+  <button class="iconbtn" data-theme-btn aria-label="Light or dark look"></button>
+</header>
+<main>
+<h1>What it does</h1>
+<p class="lead">Draw a flow of steps that see the screen, read it and decide. It clicks exactly where you showed it, never where an AI guesses, so a test runs the same way every time.</p>
+<section class="grid">
+  <article class="card" style="--c:var(--c-action)">
+    <img class="pic" src="img/what/see.svg" alt="" loading="lazy">
+    <h3>It sees the screen</h3>
+    <p>Click a picture, wait until it shows, read text and numbers, find a row in a table.</p>
+    <span class="tag">OpenCV · Tesseract · all on your machine</span>
+  </article>
+  <article class="card" style="--c:var(--c-ai)">
+    <img class="pic" src="img/what/ask.svg" alt="" loading="lazy">
+    <h3>It asks your own AI</h3>
+    <p>Does this look right? Which way now? A model on your computer answers when a rule isn't enough.</p>
+    <span class="tag">Ollama, through MCP · cloud only if you pick it</span>
+  </article>
+  <article class="card" style="--c:var(--c-loop)">
+    <img class="pic" src="img/what/repeat.svg" alt="" loading="lazy">
+    <h3>It repeats and decides</h3>
+    <p>Loops and YES / NO questions in plain words. While a flow runs, you see the round and the way it took.</p>
+    <span class="tag">Repeat until … · give up after 10 rounds</span>
+  </article>
+  <article class="card" style="--c:var(--c-trigger)">
+    <img class="pic" src="img/what/surprise.svg" alt="" loading="lazy">
+    <h3>It handles surprises</h3>
+    <p>Say once what to do about a popup. Where you want a say, the run asks on your phone, and your answer tells it what to do.</p>
+    <span class="tag">Telegram · WhatsApp · ntfy</span>
+  </article>
+  <article class="card" style="--c:var(--c-sub)">
+    <img class="pic" src="img/what/code.svg" alt="" loading="lazy">
+    <h3>It's a flowchart and code</h3>
+    <p>Each step is a line of a plain <code>.robot</code> file. It runs without LatchGraph and diffs cleanly in Git.</p>
+    <span class="tag">robot · pabot · no lock-in</span>
+  </article>
+  <article class="card" style="--c:var(--c-start)">
+    <img class="pic" src="img/what/run.svg" alt="" loading="lazy">
+    <h3>It runs while you don't</h3>
+    <p>Start it now, plan it for later, or chain flows. History keeps each run, with screenshots and video.</p>
+    <span class="tag">Planned runs · macro flows · history</span>
+  </article>
+</section>
+<h2 style="margin-top:44px">How it looks</h2>
+<p class="muted">The workspace on the left, a flow as a flowchart with its code next to it, and the toolbox with the picked step on the right.</p>
+<img class="shot" src="img/app.webp" alt="LatchGraph during a run: the running step lit in the flowchart and in the code" loading="lazy">
+<nav class="next"></nav>
+</main>
+<footer>LatchGraph is free and open source (Apache 2.0). Your flows and your data stay on your computer. <a href="privacy.html">Privacy</a></footer>
+<script src="js/site.js?v=1df56b6c"></script>
+</body>
+</html>

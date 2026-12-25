@@ -1,0 +1,107 @@
+/* The flowchart (the code page and the demo) and the Coffee Counter. */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.chart {
+  position: relative; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius);
+  background-color: var(--bg); background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
+  background-size: 22px 22px; padding: 10px 0 18px; -webkit-overflow-scrolling: touch;
+}
+.chart .inner { position: relative; margin: 0 auto; }
+.chart svg.edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.edges path { fill: none; stroke: var(--edge); stroke-width: 1.8; }
+.edges path.hot { stroke: var(--running); stroke-width: 3; }
+.edges circle.join { fill: var(--edge); }
+.edges text { font: 600 11px var(--font); }
+.edges text.y { fill: var(--passed); } .edges text.n { fill: var(--failed); }
+.fn {
+  position: absolute; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 7px;
+  background: var(--panel); border: 1.5px solid var(--c); border-radius: 10px; cursor: pointer;
+  box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; font-size: 14px; line-height: 1.25;
+  transition: outline-color .15s, background-color .25s; outline: 3px solid transparent; outline-offset: 2px;
+}
+.fn b { font-weight: 600; display: block; white-space: nowrap; }
+.fn small { color: var(--muted); font-size: 12px; display: block; white-space: nowrap; }
+.fn .th {
+  flex: none; width: 38px; height: 34px; border-radius: 7px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c);
+}
+.fn .th svg { width: 32px; height: 28px; }
+.fn .th svg.i { width: 20px; height: 20px; }
+.fn.pill { border-radius: 999px; justify-content: center; padding: 6px 16px; }
+.fn.sel { outline-color: var(--accent); }
+.fn.run { outline-color: var(--running); }
+.fn.ok { background: color-mix(in srgb, var(--passed) 14%, var(--panel)); }
+.fn.bad { background: color-mix(in srgb, var(--failed) 18%, var(--panel)); border-color: var(--failed); }
+.fn.ask { border: 0; background: none; box-shadow: none; justify-content: center; text-align: center; padding: 0; }
+.fn.ask svg.dia { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fn.ask svg.dia path { fill: var(--panel); stroke: var(--c); stroke-width: 1.5; transition: fill .25s; }
+.fn.ask.sel, .fn.ask.run { outline-color: transparent; }
+.fn.ask.sel svg.dia path { stroke: var(--accent); stroke-width: 3; }
+.fn.ask.run svg.dia path { stroke: var(--running); stroke-width: 3; }
+.fn.ask.ok svg.dia path { fill: color-mix(in srgb, var(--passed) 14%, var(--panel)); }
+.fn.ask.bad svg.dia path { fill: color-mix(in srgb, var(--failed) 18%, var(--panel)); stroke: var(--failed); }
+.fn.ask > span { position: relative; }
+.slot {
+  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; padding: 0;
+  border: 1.5px solid var(--edge); background: var(--panel); color: var(--muted); font: 700 15px/1 var(--font);
+  display: grid; place-items: center; cursor: pointer; z-index: 2;
+}
+.slot:hover, .slot.over { border-color: var(--accent); color: var(--accent); transform: scale(1.25); }
+.armed .slot { border-color: var(--accent); color: var(--accent); animation: beat 1s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.3); } }
+.val {
+  position: absolute; transform: translate(18px, -50%); font: 600 12px var(--mono); padding: 1px 7px; border-radius: 6px;
+  background: color-mix(in srgb, var(--c-check) 16%, var(--panel)); color: var(--text); border: 1px solid var(--c-check); white-space: nowrap;
+}
+pre.robot {
+  margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 0; overflow-x: auto; font: 13px/1.65 var(--mono); tab-size: 4;
+}
+pre.robot .ln { display: block; padding: 0 14px; white-space: pre; border-left: 3px solid transparent; }
+pre.robot .ln[data-id] { cursor: pointer; }
+pre.robot .ln.sel { background: color-mix(in srgb, var(--accent) 14%, transparent); border-left-color: var(--accent); }
+pre.robot .ln.run { background: color-mix(in srgb, var(--running) 22%, transparent); border-left-color: var(--running); }
+pre.robot .h { color: var(--c-sub); font-weight: 700; } pre.robot .cm { color: var(--muted); }
+pre.robot .kw { color: var(--c-action); } pre.robot .v { color: var(--c-check); } pre.robot .ctl { color: var(--c-loop); font-weight: 700; }
+
+/* ---------- the demo ---------- */
+.demo { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 22px; align-items: start; }
+.demo .left { position: sticky; top: 76px; display: grid; gap: 12px; }
+.cc { width: 100%; border-radius: 14px; box-shadow: var(--shadow); display: block; background: #f4efe8; touch-action: manipulation; }
+.cc .btnz { cursor: pointer; }
+.cc .ptr { transition: transform .45s cubic-bezier(.4, .1, .2, 1); pointer-events: none; }
+.cc .ripple { fill: none; stroke: #3b6fd8; stroke-width: 3; animation: ripple .45s ease-out forwards; pointer-events: none; }
+@keyframes ripple { from { r: 4; opacity: 1; } to { r: 30; opacity: 0; } }
+.runbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.status { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); min-height: 44px; }
+.status.ok { border-color: var(--passed); } .status.bad { border-color: var(--failed); }
+.status.trig { border-color: var(--c-trigger); }
+.marks { display: flex; gap: 5px; align-items: center; font-size: 13px; color: var(--muted); }
+.marks i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.switch { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.switch input { width: 18px; height: 18px; accent-color: var(--c-trigger); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 999px; font: 600 14px var(--font);
+  border: 1.5px solid var(--c); background: var(--panel); color: var(--text); cursor: grab; touch-action: none; user-select: none;
+}
+.chip svg { width: 18px; height: 18px; color: var(--c); }
+.chip.on { background: color-mix(in srgb, var(--c) 18%, var(--panel)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+.ghost { position: fixed; z-index: 50; pointer-events: none; opacity: .9; transform: translate(-50%, -50%); }
+.props {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-height: 44px; padding: 6px 10px; margin-bottom: 10px;
+  border: 1px dashed var(--line); border-radius: 10px; font-size: 14px; color: var(--muted);
+}
+.props.has { border-style: solid; border-color: var(--accent); color: var(--text); }
+.props .btn { padding: 5px 11px; font-size: 14px; }
+.props .btn[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.props input[type=number] { width: 64px; font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.demo .chart { max-height: 640px; }
+.codehead { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px; gap: 8px; flex-wrap: wrap; }
+.codehead h3 { margin: 0; }
+
+@media (max-width: 900px) {
+  .pair, .demo { grid-template-columns: minmax(0, 1fr); }
+  .demo .left { position: static; }
+  .demo .left .cc { max-width: 420px; margin: 0 auto; }
+  .demo .chart { max-height: none; }
+}
