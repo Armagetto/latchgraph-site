@@ -35,6 +35,8 @@ function board() {
   const ports = document.getElementById("ports"), hero = document.querySelector(".hero"), pointer = document.getElementById("pointer");
   const chip = document.getElementById("run"), code = document.getElementById("source"), band = document.getElementById("band"), corner = document.querySelector(".corner");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const phone = () => innerWidth <= 720;                       // names and pictures only, the buttons in a bar at the bottom
+  const H = () => root.clientHeight;                           // the canvas ends above that bar
   const wide = () => innerWidth >= 1000 && innerWidth > innerHeight * 1.1;
   const el = {}, at = {}, size = {}, chosen = new Set();
   const view = { x: 0, y: 0, k: 1 };
@@ -65,26 +67,33 @@ function board() {
 
   /* ---------- where they are: columns and rows, as Arrange does it in the app ---------- */
   const across = () => wide() ? 1230 : Math.max(340, Math.min(innerWidth, 620));
-  const key = () => "lg-pos4-" + across();                     // a phone held upright and sideways: places of their own
+  const key = () => (phone() ? "lg-pos5-" : "lg-pos4-") + across();                     // a phone held upright and sideways: places of their own
   function arrange() {
-    const w = wide(), W = across(), side = w ? 40 : 14;
+    const w = wide(), small = phone(), W = across(), side = w ? 40 : small ? 16 : 14, aisle = small ? 28 : 34;
     world.className = w ? "wide" : "tall";
     world.style.width = W + "px";
-    const col = w ? 250 : Math.floor((W - side * 2 - 34) / 2), gap = w ? 34 : 30;
+    const col = w ? 250 : Math.floor((W - side * 2 - aisle) / 2), none = small && !byId.github.href;      // none: GitHub has nothing to open yet, a phone leaves it out
+    let gap = w ? 34 : 30;
+    if (small) { if (chip.parentElement !== corner) corner.prepend(chip); } else if (chip.parentElement !== hero) hero.insertBefore(chip, code);
+    for (const e of [el.github, ...WIRES.filter((l) => l.t === "github").flatMap((l) => [l.g, l.a, l.b])]) e.style.display = none ? "none" : "";
     world.style.setProperty("--col", col + "px");
-    const B = w ? 560 : side, C = w ? B + col + 80 : side + col + 34;
+    const B = w ? 560 : side, C = w ? B + col + 80 : side + col + aisle;
     world.style.setProperty("--right", C + "px");
     for (const n of NODES) size[n.id] = { w: el[n.id].offsetWidth, h: el[n.id].offsetHeight };
     const mid = (id, x) => x + (col - size[id].w) / 2;
-    let y = w ? 40 : hero.offsetHeight + 16;
+    let y = w ? 40 : hero.offsetHeight + (small ? 24 : 16);
+    if (small) {                                               // room left on the screen becomes air between the steps
+      const rows = size.start.h + Math.max(size.what.h, size.code.h) + size.ask.h + Math.max(size.try.h, size.why.h) + size.download.h;
+      gap = Math.round(Math.max(30, Math.min(52, (H() * W / innerWidth - y - rows - 14 - 22) / 4)));
+    }
     at.start = [mid("start", B), y]; y += size.start.h + gap;
-    at.what = [B, y]; at.code = [C, y]; y += size.what.h + gap;
+    at.what = [B, y]; at.code = [C, y]; y += (small ? Math.max(size.what.h, size.code.h) : size.what.h) + gap;
     at.ask = [mid("ask", B), y]; y += size.ask.h + gap;
     at.try = [B, y]; at.why = [C, y]; y += Math.max(size.try.h, size.why.h) + gap + 14;
     at.download = [mid("download", B), y];
     at.docs = [C, y + (size.download.h - size.docs.h) / 2];
     at.github = w ? [C + size.docs.w + 40, at.docs[1]] : [C, at.docs[1] + size.docs.h + gap];
-    whole = { w: W, h: Math.max(...NODES.map((n) => at[n.id][1] + size[n.id].h)) + (w ? 40 : innerWidth > 720 ? 78 : 40) };
+    whole = { w: W, h: Math.max(...NODES.filter((n) => !none || n.id !== "github").map((n) => at[n.id][1] + size[n.id].h)) + (w ? 40 : small ? 22 : 78) };
     if (w) hero.style.top = Math.max(40, (whole.h - hero.offsetHeight) / 2) + "px"; else hero.style.top = "0";
     const own = load(key(), {});
     for (const id in own) if (at[id] && own[id]?.length === 2 && own[id].every(Number.isFinite)) at[id] = own[id];
@@ -95,13 +104,13 @@ function board() {
     if (wide()) {                                              // all of it, moved steps too, with air around
       const ids = Object.keys(at), l = Math.min(hero.offsetLeft, ...ids.map((i) => at[i][0])), t = Math.min(hero.offsetTop, ...ids.map((i) => at[i][1]));
       const w = Math.max(hero.offsetLeft + hero.offsetWidth, ...ids.map((i) => at[i][0] + size[i].w)) - l, h = Math.max(hero.offsetTop + hero.offsetHeight, ...ids.map((i) => at[i][1] + size[i].h)) - t;
-      view.k = Math.max(.6, Math.min(innerWidth * .92 / w, innerHeight * .84 / h, 1.1));                                         // (never too small to read)
+      view.k = Math.max(.6, Math.min(innerWidth * .92 / w, H() * .84 / h, 1.1));                                         // (never too small to read)
       view.x = Math.max(24, (innerWidth - w * view.k) / 2) - l * view.k;
-      view.y = Math.max(24, (innerHeight - h * view.k) / 2) - t * view.k;
+      view.y = Math.max(24, (H() - h * view.k) / 2) - t * view.k;
     } else {
-      view.k = Math.min(innerWidth / whole.w, innerWidth > 720 ? Math.max(.8, innerHeight / whole.h) : 9, 1.3);
+      view.k = Math.min(innerWidth / whole.w, innerWidth > 720 ? Math.max(.8, H() / whole.h) : 9, 1.3);
       view.x = (innerWidth - whole.w * view.k) / 2;
-      view.y = Math.max(0, (innerHeight - whole.h * view.k) / 2);
+      view.y = Math.max(0, (H() - whole.h * view.k) / 2);
     }
     touched = false; away?.box.remove(); away = null; look();
   }
@@ -110,18 +119,17 @@ function board() {
     const a = away ? away.at : { x: 0, y: 0 };                 // or what waits far away
     const l = Math.min(0, a.x), t = Math.min(0, a.y), r = Math.max(whole.w, a.x + FAR_W), b = Math.max(whole.h, a.y + FAR_H);
     view.x = Math.min(innerWidth - keepIn - l * view.k, Math.max(keepIn - r * view.k, view.x));
-    view.y = Math.min(innerHeight - keepIn - t * view.k, Math.max(keepIn - b * view.k, view.y));
+    view.y = Math.min(H() - keepIn - t * view.k, Math.max(keepIn - b * view.k, view.y));
     world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
-    corner.style.top = innerWidth > 720 ? "" : Math.max(14, Math.min(innerHeight - 58, view.y + (chip.offsetTop + chip.offsetHeight + 5) * view.k)) + "px";   // a phone: under Stop, never out of sight
     root.classList.toggle("tiny", view.k < .3); root.style.backgroundPosition = `${view.x}px ${view.y}px`;
     let g = 24 * view.k; while (g < 13) g *= 2;                // far out the lines get fewer, not denser
     root.style.backgroundSize = `${g}px ${g}px`;
   }
-  function zoom(f, x = innerWidth / 2, y = innerHeight / 2) {
+  function zoom(f, x = innerWidth / 2, y = H() / 2) {
     const out = f < 1, k = Math.min(2.5, Math.max(FARTHEST, view.k * f)); f = k / view.k;
     view.x = x - (x - view.x) * f; view.y = y - (y - view.y) * f; view.k = k;
     if (out && k < .4) {                                       // far out: the flow drifts to the middle
-      view.x += ((innerWidth - whole.w * k) / 2 - view.x) * .3; view.y += ((innerHeight - whole.h * k) / 2 - view.y) * .3;
+      view.x += ((innerWidth - whole.w * k) / 2 - view.x) * .3; view.y += ((H() - whole.h * k) / 2 - view.y) * .3;
       if (k < .3 && !away) away = faraway({ world, before: pointer, place: farSpot, near: () => view.k > .55, visit: flyTo, back: () => { glide(fit); }, won: () => { total().textContent = "3"; glide(fit); tell("Three coffees. The test will be surprised"); }, calm });
     }
     touched = true; look();
@@ -132,15 +140,15 @@ function board() {
   let away = null, side = -1;
   function farSpot() {                                         // near an edge of what is seen from farthest away, each time another edge
     side = (side < 0 ? Math.floor(Math.random() * 4) : side + 1 + Math.floor(Math.random() * 3)) % 4;
-    const w = innerWidth / 2 / FARTHEST, h = innerHeight / 2 / FARTHEST, a = (Math.random() - .5) * 1.1, s = side % 2 ? 1 : -1;
+    const w = innerWidth / 2 / FARTHEST, h = H() / 2 / FARTHEST, a = (Math.random() - .5) * 1.1, s = side % 2 ? 1 : -1;
     const [x, y] = side < 2 ? [s * (w * .92 - FAR_W / 2), a * h] : [a * w, s * (h * .92 - FAR_H / 2)];
-    const bar = document.querySelector("#arrange").parentElement.getBoundingClientRect(), sx = innerWidth / 2 + x * FARTHEST, sy = innerHeight / 2 + y * FARTHEST;
+    const bar = document.querySelector("#arrange").parentElement.getBoundingClientRect(), sx = innerWidth / 2 + x * FARTHEST, sy = H() / 2 + y * FARTHEST;
     if (sx > bar.left - 40 && sx < bar.right + 40 && sy > bar.top - 45 && sy < bar.bottom + 45) return farSpot();   // not behind the buttons
     return { x: whole.w / 2 + x - FAR_W / 2, y: whole.h / 2 + y - FAR_H / 2 };
   }
   function glide(move) { world.classList.add("glide"); move(); setTimeout(() => world.classList.remove("glide"), 450); }
   function flyTo(p) {
-    glide(() => { view.k = 1; view.x = innerWidth / 2 - p.x - FAR_W / 2; view.y = innerHeight / 2 - p.y - FAR_H / 2; touched = true; look(); });
+    glide(() => { view.k = 1; view.x = innerWidth / 2 - p.x - FAR_W / 2; view.y = H() / 2 - p.y - FAR_H / 2; touched = true; look(); });
   }
 
   /* ---------- the arrows: out of a dot, into a dot, the tip in the line's own direction and color ---------- */
@@ -291,7 +299,7 @@ function board() {
     if (!e.target.matches(":focus-visible")) return;
     const r = e.target.getBoundingClientRect(), m = 20;
     view.x += Math.max(0, m - r.left) - Math.max(0, r.right + m - innerWidth);
-    view.y += Math.max(0, m - r.top) - Math.max(0, r.bottom + m - innerHeight); look();
+    view.y += Math.max(0, m - r.top) - Math.max(0, r.bottom + m - H()); look();
   });
 
   /* ---------- the run ---------- */
@@ -326,9 +334,9 @@ function board() {
   }
   function follow(id) {                                        // a small screen: the canvas moves along with the run
     if (wide() || touched || act) return;
-    const low = id ? view.y + (at[id][1] + size[id].h) * view.k + 24 - innerHeight : 0;
+    const low = id ? view.y + (at[id][1] + size[id].h) * view.k + 24 - H() : 0;
     if (id && low <= 0) return;
-    world.classList.add("glide"); view.y = id ? view.y - low : Math.max(0, (innerHeight - whole.h * view.k) / 2); look();
+    world.classList.add("glide"); view.y = id ? view.y - low : Math.max(0, (H() - whole.h * view.k) / 2); look();
     setTimeout(() => world.classList.remove("glide"), 450);
   }
   function stop() {                                            // what is done stays green, the step it was in does not
@@ -481,7 +489,7 @@ function board() {
   function note(x, y) {
     if (memos().length >= 12) return tell("Twelve notes are enough for one canvas");
     const inside = (p, from, room, w) => Math.max((8 - from) / view.k, Math.min(p, (room - 8 - from) / view.k - w));
-    memo(inside(x, view.x, innerWidth, 206), inside(y, view.y, innerHeight, 116), "").focus(); keepMemos();
+    memo(inside(x, view.x, innerWidth, 206), inside(y, view.y, H(), 116), "").focus(); keepMemos();
   }
   function showMemos() {
     if (memosOf === memoKey()) return;
