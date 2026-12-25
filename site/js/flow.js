@@ -288,7 +288,7 @@ function demoPage() {
       <div class="tools"><span class="muted" style="font-size:14px">Add a step:</span></div>
       <div class="props"></div>
       <div class="chart" aria-label="The flow"></div>
-      <div class="codehead"><h3>The same flow as code</h3><button class="btn" data-do="save">${svgIcon("download")}Save for LatchGraph</button></div>
+      <div class="codehead"><h3>The same flow as code</h3><button class="btn" data-do="save"${GITHUB ? "" : " hidden"}>${svgIcon("download")}Save for LatchGraph</button></div>
       <pre class="robot" aria-label="The flow as Robot Framework code"></pre>
     </div>
   </div>`;
@@ -323,6 +323,7 @@ function demoPage() {
     showCode(pre, flow, pickNode);
     if (sel) pre.querySelectorAll(`.ln[data-id="${sel}"]`).forEach((l) => l.classList.add("sel"));
     root.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c.dataset.k === armed));
+    $(".tools").hidden = !!slotAsk;                            // the same choices are in "Put here"
     showProps();
     showApp();
     $(".marks").innerHTML = runs.length ? "Last runs " + runs.map((r) => `<i style="background:var(--${r ? "passed" : "failed"})" title="${r ? "passed" : "failed"}"></i>`).join("") : "";
@@ -509,6 +510,7 @@ function demoPage() {
     if (d === "run") return run();
     if (running) return;
     if (d === "save") return download();
+    if (slotAsk) { slotAsk = null; render(); }                 // its arrow may be gone after these
     if (d === "undo") { if (undo.length) { flow = revive(JSON.parse(undo.pop())); sel = null; save(); render(); } return; }
     if (d === "example") change(() => { flow = example(); sel = null; });
     if (d === "clear") change(() => { flow = []; sel = null; });

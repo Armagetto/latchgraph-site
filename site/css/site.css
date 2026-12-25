@@ -81,6 +81,7 @@ body.map { position: fixed; inset: 0; overflow: hidden; }
 .node:hover, .node.near { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 24%, transparent), var(--shadow); }
 .node:focus-visible, .node.sel { outline-color: var(--accent); }
 .node.run { outline-color: var(--running); }
+.node.soon, .node.soon:hover { cursor: default; color: var(--muted); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 40%, var(--bg)) 6px, transparent 6px) var(--bg); box-shadow: none; }   /* nothing to open yet */
 .node.drag { cursor: grabbing; z-index: 3; }
 .node.held { transform: scale(1.04); outline-color: var(--accent); z-index: 3; }
 .node.ok.step::after {
@@ -219,7 +220,9 @@ body.map { position: fixed; inset: 0; overflow: hidden; }
 .tall .node.start, .tall .node.pill { width: min(var(--col), 230px); }
 .tall .node.ask { width: min(var(--col), 236px); height: 96px; }
 @media (max-width: 720px) {
-  .corner { top: auto; bottom: 14px; }
+  .corner { padding: 0; transition: top .4s ease; } .corner button { width: 42px; height: 34px; }
+  .tall #run { margin-top: 14px; }
+  #toast { max-width: calc(100vw - 28px); }
   #zoomin, #zoomout { display: none; }
   .node { padding: 8px 9px 9px 15px; }
   .node b { font-size: 15px; } .node small { font-size: 12px; } .node .word { display: none; }
@@ -340,6 +343,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; }
 .card img.pic[src*="/what/"] { background: none; border: 0; }          /* these bring their own dark ground and round corners */
 .shot { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
 .next { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.text + .next { max-width: 860px; margin-left: auto; margin-right: auto; }
 .next .lbl { color: var(--muted); font-size: 14px; width: 100%; }
 .go {
   display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 12px; text-decoration: none;

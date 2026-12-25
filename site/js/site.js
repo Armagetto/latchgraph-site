@@ -40,7 +40,7 @@ const NODES = [
   { id: "code", href: "code.html", title: "Flowchart = code", sub: "Robot Framework files", icon: "code", c: "--c-sub", badge: "SUB-FLOW", word: "Robot code" },
   { id: "download", href: "download.html", title: "Download", sub: GITHUB ? "Windows, macOS, Linux" : "Coming soon", icon: "download", kind: "pill", c: "--c-start" },
   { id: "docs", href: "docs.html", title: "Docs", sub: "Guides", icon: "book", c: "--c-control", badge: "NOTE" },
-  { id: "github", href: GITHUB, title: "GitHub", sub: GITHUB ? "Open source" : "Coming soon", icon: "git", c: "--c-control", badge: "LINK" },
+  { id: "github", href: GITHUB, title: "GitHub", sub: GITHUB ? "Open source" : "Coming soon", icon: "git", c: "--c-control", badge: GITHUB ? "LINK" : "NOTE" },
 ];
 /* where each page sends you next */
 const NEXT = { what: ["try", "code"], try: ["download"], why: ["try", "download"], code: ["docs", "try"], download: ["docs", "github"], docs: ["github", "try"] };

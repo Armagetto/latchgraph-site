@@ -33,7 +33,7 @@ const PIC = {
 function board() {
   const root = document.getElementById("board"), world = document.getElementById("world"), wires = document.getElementById("wires");
   const ports = document.getElementById("ports"), hero = document.querySelector(".hero"), pointer = document.getElementById("pointer");
-  const chip = document.getElementById("run"), code = document.getElementById("source"), band = document.getElementById("band");
+  const chip = document.getElementById("run"), code = document.getElementById("source"), band = document.getElementById("band"), corner = document.querySelector(".corner");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wide = () => innerWidth >= 1000 && innerWidth > innerHeight * 1.1;
   const el = {}, at = {}, size = {}, chosen = new Set();
@@ -45,7 +45,7 @@ function board() {
     const a = document.createElement("a");
     if (n.href) a.href = n.href;
     a.draggable = false; a.dataset.id = n.id;
-    a.className = `node ${n.kind || "step"}`; a.style.setProperty("--c", `var(${n.c})`);
+    a.className = `node ${n.kind || "step"}${n.href ? "" : " soon"}`; a.style.setProperty("--c", `var(${n.c})`);
     if (n.href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
     const name = n.title + (n.href.startsWith("http") ? " ↗" : "");
     if (n.kind === "ask") {
@@ -84,7 +84,7 @@ function board() {
     at.download = [mid("download", B), y];
     at.docs = [C, y + (size.download.h - size.docs.h) / 2];
     at.github = w ? [C + size.docs.w + 40, at.docs[1]] : [C, at.docs[1] + size.docs.h + gap];
-    whole = { w: W, h: Math.max(...NODES.map((n) => at[n.id][1] + size[n.id].h)) + (w ? 40 : 78) };
+    whole = { w: W, h: Math.max(...NODES.map((n) => at[n.id][1] + size[n.id].h)) + (w ? 40 : innerWidth > 720 ? 78 : 40) };
     if (w) hero.style.top = Math.max(40, (whole.h - hero.offsetHeight) / 2) + "px"; else hero.style.top = "0";
     const own = load(key(), {});
     for (const id in own) if (at[id] && own[id]?.length === 2 && own[id].every(Number.isFinite)) at[id] = own[id];
@@ -112,6 +112,7 @@ function board() {
     view.x = Math.min(innerWidth - keepIn - l * view.k, Math.max(keepIn - r * view.k, view.x));
     view.y = Math.min(innerHeight - keepIn - t * view.k, Math.max(keepIn - b * view.k, view.y));
     world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
+    corner.style.top = innerWidth > 720 ? "" : Math.max(14, Math.min(innerHeight - 58, view.y + (chip.offsetTop + chip.offsetHeight + 5) * view.k)) + "px";   // a phone: under Stop, never out of sight
     root.classList.toggle("tiny", view.k < .3); root.style.backgroundPosition = `${view.x}px ${view.y}px`;
     let g = 24 * view.k; while (g < 13) g *= 2;                // far out the lines get fewer, not denser
     root.style.backgroundSize = `${g}px ${g}px`;
