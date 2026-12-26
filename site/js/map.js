@@ -121,37 +121,42 @@ function board() {
     view.x = Math.min(innerWidth - keepIn - l * view.k, Math.max(keepIn - r * view.k, view.x));
     view.y = Math.min(H() - keepIn - t * view.k, Math.max(keepIn - b * view.k, view.y));
     world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
-    root.classList.toggle("tiny", view.k < .3); root.style.backgroundPosition = `${view.x}px ${view.y}px`;
+    root.classList.toggle("tiny", view.k < .45); root.style.backgroundPosition = `${view.x}px ${view.y}px`;
     let g = 24 * view.k; while (g < 13) g *= 2;                // far out the lines get fewer, not denser
     root.style.backgroundSize = `${g}px ${g}px`;
   }
   function zoom(f, x = innerWidth / 2, y = H() / 2) {
-    const out = f < 1, k = Math.min(2.5, Math.max(FARTHEST, view.k * f)); f = k / view.k;
+    const out = f < 1, k = Math.min(2.5, Math.max(farthest(), view.k * f)); f = k / view.k;
     view.x = x - (x - view.x) * f; view.y = y - (y - view.y) * f; view.k = k;
-    if (out && k < .4) {                                       // far out: the flow drifts to the middle
+    if (out && k < .55) {                                      // far out: the flow drifts to the middle
       view.x += ((innerWidth - whole.w * k) / 2 - view.x) * .3; view.y += ((H() - whole.h * k) / 2 - view.y) * .3;
-      if (k < .3 && !away) away = faraway({ world, before: pointer, place: farSpot, near: () => view.k > .55, visit: flyTo, back: () => { glide(fit); }, won: () => { total().textContent = "3"; glide(fit); tell("Three coffees. The test will be surprised"); }, calm });
+      if (k < .5 && !away) away = faraway({ world, before: pointer, place: farSpot, near: () => view.k > .55, visit: flyTo, back: () => { glide(fit); }, won: () => { total().textContent = "3"; glide(fit); tell("Three coffees. The test will be surprised"); }, calm });
     }
     touched = true; look();
   }
 
   /* ---------- far away (js/far.js) ---------- */
-  const FARTHEST = .12;
+  const EGG_W = FAR_W * .75, EGG_H = FAR_H * .75;              // half of it, as large as it is drawn from far out
   let away = null, side = -1;
-  function farSpot() {                                         // near an edge of what is seen from farthest away, each time another edge
-    side = (side < 0 ? Math.floor(Math.random() * 4) : side + 1 + Math.floor(Math.random() * 3)) % 4;
-    const w = innerWidth / 2 / FARTHEST, h = H() / 2 / FARTHEST, a = (Math.random() - .5) * 1.1, s = side % 2 ? 1 : -1;
-    const [x, y] = side < 2 ? [s * (w * .92 - FAR_W / 2), a * h] : [a * w, s * (h * .92 - FAR_H / 2)];
-    const bar = document.querySelector("#arrange").parentElement.getBoundingClientRect(), sx = innerWidth / 2 + x * FARTHEST, sy = H() / 2 + y * FARTHEST;
-    if (sx > bar.left - 40 && sx < bar.right + 40 && sy > bar.top - 45 && sy < bar.bottom + 45) return farSpot();   // not behind the buttons
-    return { x: whole.w / 2 + x - FAR_W / 2, y: whole.h / 2 + y - FAR_H / 2 };
+  /* how far out it goes: about a third of the size, less only where nothing would fit beside the flow */
+  const farthest = () => Math.min(.3, Math.max((innerWidth / 2 - 12) / (whole.w / 2 + 2 * EGG_W + 20), (H() / 2 - 12) / (whole.h / 2 + 2 * EGG_H + 20)));
+  function farSpot() {                                         // a little way from the flow, each time on another side of it
+    const k = farthest(), w = (innerWidth / 2 - 12) / k - EGG_W, h = (H() / 2 - 12) / k - EGG_H;      // as far as it is seen whole
+    const nx = whole.w / 2 + EGG_W + 20, ny = whole.h / 2 + EGG_H + 20;                             // as near as it is clear of the flow
+    const free = [0, 1, 2, 3].filter((i) => (i < 2 ? w >= nx - 1 : h >= ny - 1)), bar = document.querySelector("#arrange").parentElement.getBoundingClientRect();
+    for (let i = 0, x, y; ; i++) {
+      const go = free.filter((j) => j !== side), s = (side = go[Math.floor(Math.random() * go.length)]) % 2 ? 1 : -1, a = (Math.random() - .5) * 1.2;
+      [x, y] = side < 2 ? [s * Math.min(w, nx + 350), a * h] : [a * w, s * Math.min(h, ny + 250)];
+      const sx = innerWidth / 2 + x * k, sy = H() / 2 + y * k, over = sx + EGG_W * k > bar.left && sx - EGG_W * k < bar.right && sy + EGG_H * k > bar.top && sy - EGG_H * k < bar.bottom;
+      if (!over || i > 20) return { x: whole.w / 2 + x - FAR_W / 2, y: whole.h / 2 + y - FAR_H / 2 };   // not behind the buttons
+    }
   }
   function glide(move) { world.classList.add("glide"); move(); setTimeout(() => world.classList.remove("glide"), 450); }
   function flyTo(p) {
     glide(() => { view.k = 1; view.x = innerWidth / 2 - p.x - FAR_W / 2; view.y = H() / 2 - p.y - FAR_H / 2; touched = true; look(); });
   }
 
-  /* ---------- the arrows: out of a dot, into a dot, the tip in the line's own direction and color ---------- */
+  /* ---------- the arrows, squared as in the app: out of a dot, into a dot, the tip in the line's own direction and color ---------- */
   const DOT = 5, TIP = 9;
   function route(wire) {
     const [ax, ay] = at[wire.f], [bx, by] = at[wire.t], a = size[wire.f], b = size[wire.t];
@@ -179,9 +184,9 @@ function board() {
       const r = route(w), [ox, oy] = r.out, [ix, iy] = r.into;
       const x1 = r.x1 + ox * DOT, y1 = r.y1 + oy * DOT, tx = r.x2 - ix * DOT, ty = r.y2 - iy * DOT;   // from dot edge to dot edge
       const x2 = tx - ix * (TIP - 1), y2 = ty - iy * (TIP - 1);                                         // the line stops inside the tip
-      const far = (d) => Math.max(Math.min(14, d), d * .5);
-      const p = far(ox ? Math.abs(x2 - x1) : Math.abs(y2 - y1)), q = far(ix ? Math.abs(x2 - x1) : Math.abs(y2 - y1));
-      w.line.setAttribute("d", `M${x1} ${y1}C${x1 + ox * p} ${y1 + oy * p} ${x2 - ix * q} ${y2 - iy * q} ${x2} ${y2}`);
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const bends = ox && iy ? [[x2, y1]] : ox ? (Math.abs(y2 - y1) < 1 ? [] : [[mx, y1], [mx, y2]]) : Math.abs(x2 - x1) < 1 ? [] : [[x1, my], [x2, my]];
+      w.line.setAttribute("d", roundPath([[x1, y1], ...bends, [x2, y2]]));
       w.tip.setAttribute("d", `M${tx} ${ty}L${tx - ix * TIP - iy * 4.5} ${ty - iy * TIP - ix * 4.5}L${tx - ix * TIP + iy * 4.5} ${ty - iy * TIP + ix * 4.5}Z`);
       w.a.setAttribute("cx", r.x1); w.a.setAttribute("cy", r.y1); w.b.setAttribute("cx", r.x2); w.b.setAttribute("cy", r.y2);
       if (w.word) { w.word.setAttribute("x", x1 + (ox ? 6 * ox : 9)); w.word.setAttribute("y", y1 + (ox ? -8 : 15 * oy)); w.word.setAttribute("text-anchor", ox < 0 ? "end" : "start"); }
