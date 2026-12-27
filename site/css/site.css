@@ -353,7 +353,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; }
 }
 .card img.pic { display: block; width: 100%; border-radius: 8px; background: #fff; }
 .card img.pic[src*="/what/"] { background: none; border: 0; }          /* these bring their own dark ground and round corners */
-.shot { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
+.shot { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: block; height: auto; }
 .next { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 .text + .next { max-width: 860px; margin-left: auto; margin-right: auto; }
 .next .lbl { color: var(--muted); font-size: 14px; width: 100%; }
